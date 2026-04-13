@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>先锋爵士人格测试 · 自由即兴乐手匹配</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1a 0%, #0e1a2a 100%);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+            color: #f0ede8;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: rgba(20, 28, 38, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            border: 1px solid rgba(255, 215, 150, 0.2);
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+            padding: 2rem 1.8rem;
+            transition: all 0.2s ease;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            background: linear-gradient(135deg, #f5c96b, #e0a158);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .sub {
+            color: #b9ad8a;
+            border-left: 3px solid #e0a158;
+            padding-left: 1rem;
+            margin: 1rem 0 1.5rem;
+            font-weight: 400;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            background: #0f1822;
+            padding: 1.2rem;
+            border-radius: 1.8rem;
+            border: 1px solid #2e3a48;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+        }
+
+        .opt-btn {
+            flex: 1;
+            min-width: 70px;
+            background: #1e2a36;
+            border: none;
+            color: #ddd8cc;
+            padding: 0.75rem 0.5rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .opt-btn:hover {
+            background: #e0a158;
+            color: #0f1a1f;
+            transform: scale(0.96);
+        }
+
+        .opt-active {
+            background: #e0a158;
+            color: #0f1a1f;
+            border: 1px solid #ffcd94;
+            box-shadow: 0 0 8px rgba(224,161,88,0.4);
+        }
+
+        .progress-bar {
+            background: #2a3643;
+            border-radius: 20px;
+            height: 8px;
+            margin: 1.5rem 0 0.5rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #e0a158;
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.2s;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.8rem;
+        }
+
+        button {
+            background: #2c3b48;
+            border: none;
+            padding: 0.7rem 1.6rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            color: #f0ede8;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+
+        button.primary {
+            background: #e0a158;
+            color: #0e1a1f;
+        }
+
+        button.primary:hover {
+            background: #f0b36a;
+            transform: translateY(-2px);
+        }
+
+        button:hover {
+            background: #3f5368;
+        }
+
+        .result-area {
+            text-align: center;
+        }
+
+        .musician-card {
+            background: #15232e;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.5rem;
+            border: 1px solid #e0a15840;
+        }
+
+        .musician-photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #2a3a44;
+            border: 3px solid #e0a158;
+            box-shadow: 0 10px 15px -5px black;
+        }
+
+        .musician-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .musician-name {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #ffd48a, #ffb25b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .origin {
+            font-size: 0.9rem;
+            background: #1f313e;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            margin-top: 0.3rem;
+        }
+
+        .desc {
+            margin-top: 1rem;
+            font-style: italic;
+            color: #cbc3ae;
+        }
+
+        .quiz-area {
+            margin-top: 2.5rem;
+            background: #0d1822cc;
+            border-radius: 2rem;
+            padding: 1.5rem;
+        }
+
+        .quiz-question {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-btn {
+            background: #253e4e;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .feedback {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #f0bc7a;
+        }
+
+        hr {
+            border-color: #e0a15830;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 550px) {
+            .card {
+                padding: 1.5rem;
+            }
+            .question-text {
+                font-size: 1.2rem;
+            }
+            .musician-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .musician-info {
+                text-align: center;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <!-- 欢迎界面 -->
+    <div id="welcome-screen" class="card">
+        <h1>🎷 先锋爵士·自由即兴人格测试</h1>
+        <div class="sub">40道灵魂拷问 → 匹配你的专属自由爵士战士</div>
+        <p style="margin: 1rem 0 1.5rem">融合MBTI式维度测度，从<strong>自由倾向 · 噪音阈值 · 灵性浓度 · 能量烈度 · 复杂迷恋 · 内外气场</strong>六大维度，精准投射20位日/美/欧陆先锋乐手。</p>
+        <div style="display: flex; justify-content: center;">
+            <button id="start-test" class="primary" style="padding: 0.8rem 2.5rem;">⚡ 开始即兴漂流 ⚡</button>
+        </div>
+        <p style="font-size: 0.8rem; text-align: center; margin-top: 2rem;">包含日本·美国·欧洲自由爵士/即兴巨匠 | 答题后匹配乐手 & 趣闻游戏</p>
+    </div>
+
+    <!-- 测试主体界面 -->
+    <div id="test-screen" class="card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+            <span style="font-weight: 600;">🎧 先锋即兴问卷</span>
+            <span id="q-counter">第1 / 40题</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="question-text" id="question-text">加载中...</div>
+        <div class="options" id="options-container"></div>
+        <div class="nav-buttons">
+            <button id="prev-btn" disabled>◀ 上一题</button>
+            <button id="next-btn" class="primary">下一题 ▶</button>
+        </div>
+    </div>
+
+    <!-- 结果界面 -->
+    <div id="result-screen" class="card hidden">
+        <div class="result-area">
+            <h2>✨ 你的先锋灵魂共振 ✨</h2>
+            <div id="musician-match"></div>
+            <button id="restart-test" style="margin-top: 1rem;">🔄 重新测试</button>
+            <button id="play-quiz-btn" class="primary" style="margin-left: 0.8rem;">🎸 乐手趣事小游戏 🎸</button>
+        </div>
+        <!-- 小游戏嵌入区（初始隐藏，点击后显示） -->
+        <div id="quiz-game-panel" class="hidden quiz-area">
+            <h3 style="margin-bottom: 0.5rem;">🎙️ 先锋爵士冷知识·趣闻十连问</h3>
+            <div id="quiz-question-area"></div>
+            <div id="quiz-score" style="margin-top: 1rem; font-weight: bold;"></div>
+            <button id="reset-quiz" class="hidden">🔄 重玩趣闻</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- 维度定义 ----------
+    const DIM = {
+        FREE: 0,      // 自由即兴倾向
+        NOISE: 1,     // 无调性/噪音接受度
+        SPIRIT: 2,    // 精神性/灵性
+        ENERGY: 3,    // 能量强度
+        COMPLEX: 4,   // 复杂度偏好
+        EXTRO: 5      // 外倾/协作 (高=外向团体即兴，低=内省独奏)
+    };
+
+    // 40道题目: 每个题目影响维度及系数 (系数范围0.5~2, 根据题目强度)
+    const QUESTIONS = [
+        { text: "即兴时，旋律结构对我来说可有可无。", effect: [{dim:DIM.FREE, val:1.5}] },
+        { text: "我痴迷于乐器发出的刺耳嘶吼与不和谐泛音。", effect: [{dim:DIM.NOISE, val:1.6}] },
+        { text: "音乐应该像宇宙咒语，带有神秘宗教感。", effect: [{dim:DIM.SPIRIT, val:1.7}] },
+        { text: "我喜欢爆炸般的鼓点和撕裂的管乐狂飙。", effect: [{dim:DIM.ENERGY, val:1.8}] },
+        { text: "复杂的多节奏与织体变化让我兴奋。", effect: [{dim:DIM.COMPLEX, val:1.6}] },
+        { text: "我更享受独自一人探索乐器极限，而非乐队合作。", effect: [{dim:DIM.EXTRO, val:-1.2}] },
+        { text: "音乐中的沉默与留白同样重要。", effect: [{dim:DIM.FREE, val:1.0}, {dim:DIM.SPIRIT, val:0.6}] },
+        { text: "我讨厌常规爵士和弦进程，喜欢无调性冒险。", effect: [{dim:DIM.NOISE, val:1.4}, {dim:DIM.FREE, val:0.8}] },
+        { text: "非洲/东方哲学影响下的爵士更具灵性。", effect: [{dim:DIM.SPIRIT, val:1.5}] },
+        { text: "我愿意在演出中砸钢琴/摔乐器来表达情绪。", effect: [{dim:DIM.ENERGY, val:1.7}, {dim:DIM.NOISE, val:0.9}] },
+        { text: "听自由爵士时，我会关注每个声部独立又碰撞的纹理。", effect: [{dim:DIM.COMPLEX, val:1.4}] },
+        { text: "我常常一个人即兴数小时，沉浸于自我世界。", effect: [{dim:DIM.EXTRO, val:-1.5}, {dim:DIM.FREE, val:1.1}] },
+        { text: "我喜欢借用日常噪音（喇叭、铁链）作为乐器。", effect: [{dim:DIM.NOISE, val:1.8}] },
+        { text: "John Coltrane 晚期《Ascension》是我的圣经。", effect: [{dim:DIM.SPIRIT, val:1.4}, {dim:DIM.FREE, val:1.2}] },
+        { text: "演出中我希望大汗淋漓、彻底忘我。", effect: [{dim:DIM.ENERGY, val:1.6}] },
+        { text: "即兴中突然的静默与爆发对比越强越迷人。", effect: [{dim:DIM.FREE, val:1.1}, {dim:DIM.ENERGY, val:0.8}] },
+        { text: "我听音乐时喜欢分析乐谱般的复杂结构。", effect: [{dim:DIM.COMPLEX, val:1.7}] },
+        { text: "比起舞台中央，我更爱在角落制造奇特声响。", effect: [{dim:DIM.EXTRO, val:-1.3}, {dim:DIM.NOISE, val:0.7}] },
+        { text: "即兴时，直觉比任何规则都重要。", effect: [{dim:DIM.FREE, val:1.9}] },
+        { text: "我渴望音乐达到恍惚出神的状态。", effect: [{dim:DIM.SPIRIT, val:1.6}, {dim:DIM.ENERGY, val:0.6}] },
+        { text: "粗粝、沙哑的音色比甜美音色更具表现力。", effect: [{dim:DIM.NOISE, val:1.5}] },
+        { text: "我经常参与集体即兴，彼此对话而非独奏。", effect: [{dim:DIM.EXTRO, val:1.4}, {dim:DIM.FREE, val:0.8}] },
+        { text: "我喜欢使用非常规技巧（敲击琴体、气声）。", effect: [{dim:DIM.NOISE, val:1.3}, {dim:DIM.FREE, val:1.0}] },
+        { text: "自由爵士的政治性与反叛精神吸引我。", effect: [{dim:DIM.ENERGY, val:0.9}, {dim:DIM.SPIRIT, val:0.7}] },
+        { text: "我更爱听小型组合的极限互动。", effect: [{dim:DIM.COMPLEX, val:1.2}, {dim:DIM.EXTRO, val:0.8}] },
+        { text: "我的音乐审美偏向暗黑且充满张力。", effect: [{dim:DIM.NOISE, val:1.0}, {dim:DIM.ENERGY, val:0.9}] },
+        { text: "每次听自由即兴都能发现新的聆听维度。", effect: [{dim:DIM.COMPLEX, val:1.5}] },
+        { text: "我享受在无序中建立短暂秩序的过程。", effect: [{dim:DIM.FREE, val:1.2}, {dim:DIM.COMPLEX, val:0.8}] },
+        { text: "我宁愿独自钻研新乐器技法而非社交。", effect: [{dim:DIM.EXTRO, val:-1.6}] },
+        { text: "Peter Brötzmann 的《Machine Gun》是完美的噪音交响。", effect: [{dim:DIM.NOISE, val:1.9}, {dim:DIM.ENERGY, val:1.2}] },
+        { text: "演出中的仪式感与即兴咒语很重要。", effect: [{dim:DIM.SPIRIT, val:1.5}] },
+        { text: "我喜欢让人喘不过气的密集音符。", effect: [{dim:DIM.ENERGY, val:1.7}, {dim:DIM.NOISE, val:0.6}] },
+        { text: "乐手之间眼神交流与碰撞火花让我着迷。", effect: [{dim:DIM.EXTRO, val:1.5}] },
+        { text: "我经常聆听 Cecil Taylor 的钢琴音簇。", effect: [{dim:DIM.COMPLEX, val:1.4}, {dim:DIM.NOISE, val:1.1}] },
+        { text: "我认同“所有声音皆音乐”的信条。", effect: [{dim:DIM.FREE, val:1.3}, {dim:DIM.NOISE, val:1.2}] },
+        { text: "东方禅意与自由爵士结合是我的最爱。", effect: [{dim:DIM.SPIRIT, val:1.3}, {dim:DIM.FREE, val:0.7}] },
+        { text: "我要音乐像风暴一样席卷所有感官。", effect: [{dim:DIM.ENERGY, val:1.8}] },
+        { text: "我偏好非线性、碎片化的即兴叙事。", effect: [{dim:DIM.FREE, val:1.6}, {dim:DIM.COMPLEX, val:1.0}] },
+        { text: "乐团中我习惯成为引导者或中心。", effect: [{dim:DIM.EXTRO, val:1.5}] },
+        { text: "最终，自由即兴是为了抵达灵魂的绝对自由。", effect: [{dim:DIM.SPIRIT, val:1.7}, {dim:DIM.FREE, val:1.0}] }
+    ];
+
+    // ---------- 20位先锋乐手 (美/日/欧均衡) ----------
+    const MUSICIANS = [
+        { name: "Ornette Coleman", origin: "美国 · 德克萨斯", img: "https://upload.wikimedia.org/wikipedia/en/8/86/Ornette_Coleman_2008.jpg", dims: [9.5, 8.0, 7.0, 7.5, 8.0, 7.0] },
+        { name: "Cecil Taylor", origin: "美国 · 纽约", img: "https://upload.wikimedia.org/wikipedia/commons/3/38/Cecil_Taylor_%28cropped%29.jpg", dims: [9.0, 9.2, 8.5, 9.2, 9.8, 6.0] },
+        { name: "Albert Ayler", origin: "美国 · 克利夫兰", img: "https://upload.wikimedia.org/wikipedia/commons/2/2c/Albert_Ayler_%281970s%29.jpg", dims: [9.8, 8.5, 9.2, 9.0, 7.2, 7.5] },
+        { name: "Sun Ra", origin: "美国 · 宇宙", img: "https://upload.wikimedia.org/wikipedia/commons/3/3f/Sun_Ra_%281989%29.jpg", dims: [8.5, 7.5, 9.5, 7.8, 8.5, 8.0] },
+        { name: "Peter Brötzmann", origin: "德国 · 伍珀塔尔", img: "https://upload.wikimedia.org/wikipedia/commons/7/7e/Peter_Br%C3%B6tzmann_2010.jpg", dims: [9.7, 9.9, 6.5, 9.5, 7.0, 6.5] },
+        { name: "Evan Parker", origin: "英国 · 布里斯托", img: "https://upload.wikimedia.org/wikipedia/commons/5/57/Evan_Parker_2015.jpg", dims: [9.4, 8.8, 7.5, 7.0, 9.2, 5.5] },
+        { name: "Derek Bailey", origin: "英国 · 谢菲尔德", img: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Derek_Bailey_2003.jpg", dims: [9.9, 8.2, 6.0, 5.5, 9.0, 4.5] },
+        { name: "阿部薰 (Kaoru Abe)", origin: "日本 · 东京", img: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Kaoru_Abe.jpg", dims: [9.8, 9.5, 8.0, 9.3, 8.2, 4.0] },
+        { name: "高木元辉 (Mototeru Takagi)", origin: "日本 · 横滨", img: "https://upload.wikimedia.org/wikipedia/commons/e/ec/Mototeru_Takagi.jpg", dims: [9.3, 8.4, 7.8, 8.8, 7.5, 6.2] },
+        { name: "豊住芳三郎 (Sabu Toyozumi)", origin: "日本 · 东京", img: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Sabu_Toyozumi_2006.jpg", dims: [9.2, 8.0, 7.2, 9.4, 7.0, 7.0] },
+        { name: "Alexander von Schlippenbach", origin: "德国 · 柏林", img: "https://upload.wikimedia.org/wikipedia/commons/8/89/Alexander_von_Schlippenbach_2012.jpg", dims: [8.8, 7.5, 7.0, 7.2, 9.0, 6.5] },
+        { name: "Mats Gustafsson", origin: "瑞典 · 于默奥", img: "https://upload.wikimedia.org/wikipedia/commons/1/1a/Mats_Gustafsson_2011.jpg", dims: [9.1, 9.0, 6.8, 9.0, 7.9, 7.2] },
+        { name: "Joëlle Léandre", origin: "法国 · 巴黎", img: "https://upload.wikimedia.org/wikipedia/commons/9/98/Joelle_Leandre_2017.jpg", dims: [9.3, 8.0, 7.3, 7.5, 8.5, 8.0] },
+        { name: "吉沢元治 (Motoharu Yoshizawa)", origin: "日本 · 仙台", img: "https://upload.wikimedia.org/wikipedia/commons/0/03/Motoharu_Yoshizawa_%28cropped%29.jpg", dims: [9.6, 8.7, 7.5, 7.8, 8.2, 5.0] },
+        { name: "John Zorn", origin: "美国 · 纽约", img: "https://upload.wikimedia.org/wikipedia/commons/3/3f/John_Zorn_2012.jpg", dims: [9.4, 9.0, 7.8, 8.5, 9.3, 7.7] },
+        { name: "Anthony Braxton", origin: "美国 · 芝加哥", img: "https://upload.wikimedia.org/wikipedia/commons/f/f2/Anthony_Braxton_2008.jpg", dims: [9.2, 7.9, 7.9, 7.0, 9.9, 6.5] },
+        { name: "William Parker", origin: "美国 · 布朗克斯", img: "https://upload.wikimedia.org/wikipedia/commons/0/0f/William_Parker_2009.jpg", dims: [9.0, 7.0, 8.5, 7.2, 8.0, 8.3] },
+        { name: "板桥文夫 (Fumio Itabashi)", origin: "日本 · 东京", img: "https://upload.wikimedia.org/wikipedia/commons/d/dd/Fumio_Itabashi_2009.jpg", dims: [8.0, 6.5, 8.2, 6.8, 7.0, 6.8] },
+        { name: "Peter Kowald", origin: "德国 · 伍珀塔尔", img: "https://upload.wikimedia.org/wikipedia/commons/c/c2/Peter_Kowald_2005.jpg", dims: [9.2, 8.1, 7.0, 7.9, 7.8, 6.2] },
+        { name: "Pharoah Sanders", origin: "美国 · 阿肯色", img: "https://upload.wikimedia.org/wikipedia/commons/b/b6/Pharoah_Sanders_2009.jpg", dims: [8.2, 6.0, 9.5, 7.5, 6.5, 7.8] }
+    ];
+
+    // 趣事问答库 (10道)
+    const QUIZ = [
+        { q: "哪位乐手曾在自己专辑封面使用埃及金字塔并自称来自土星？", options: ["Sun Ra", "Ornette Coleman", "Albert Ayler"], correct: 0 },
+        { q: "Peter Brötzmann 的经典专辑《Machine Gun》录制时，有几把萨克斯同时咆哮？", options: ["3把", "2把", "4把"], correct: 0 },
+        { q: "阿部薰（Kaoru Abe）以哪项极端表演闻名？", options: ["连续演奏27小时", "生吃萨克斯哨片", "演奏中割伤自己"], correct: 0 },
+        { q: "Cecil Taylor 除了钢琴还精通哪种舞蹈形式？", options: ["芭蕾", "现代舞", "探戈"], correct: 1 },
+        { q: "Derek Bailey 创办的著名自由即兴厂牌是？", options: ["Incus", "ECM", "Tzadik"], correct: 0 },
+        { q: "哪一位日本鼓手曾与阿部薰组成传奇二重奏并影响了整个日本自由爵士？", options: ["豊住芳三郎", "高木元辉", "吉沢元治"], correct: 0 },
+        { q: "John Zorn 以哪座城市下东区为据点，创办了先锋场地？", options: ["The Stone", "Knitting Factory", "Birdland"], correct: 0 },
+        { q: "Evan Parker 独创的萨克斯技巧“循环呼吸”能持续多长单音？", options: ["超过10分钟", "3分钟", "30秒"], correct: 0 },
+        { q: "Mats Gustafsson 除了萨克斯，还擅长演奏哪种巨型乐器？", options: ["电子低音单簧管", "管风琴", "大号"], correct: 0 },
+        { q: "哪位乐手曾作为诗人与音乐家双重身份，并且领导过“Zero Hour”项目？", options: ["William Parker", "Anthony Braxton", "Joëlle Léandre"], correct: 0 }
+    ];
+
+    let currentQuestionIndex = 0;
+    let answers = new Array(40).fill(null);  // 存储每个题目得分 -2,-1,0,1,2
+    let userDims = [0,0,0,0,0,0];
+    let testActive = false;
+
+    // 辅助渲染选项
+    function renderOptions(qIdx) {
+        const container = document.getElementById('options-container');
+        const selected = answers[qIdx];
+        const opts = [
+            { val: -2, label: "强烈反对" },
+            { val: -1, label: "反对" },
+            { val: 0, label: "中立" },
+            { val: 1, label: "同意" },
+            { val: 2, label: "强烈同意" }
+        ];
+        container.innerHTML = '';
+        opts.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = `opt-btn ${selected === opt.val ? 'opt-active' : ''}`;
+            btn.innerText = opt.label;
+            btn.onclick = () => {
+                answers[currentQuestionIndex] = opt.val;
+                renderOptions(currentQuestionIndex);
+                // 自动储存，但下一题需手动点击next
+            };
+            container.appendChild(btn);
+        });
+    }
+
+    function updateProgress() {
+        const filled = ((currentQuestionIndex+1)/40)*100;
+        document.getElementById('progress-fill').style.width = `${filled}%`;
+        document.getElementById('q-counter').innerText = `第${currentQuestionIndex+1} / 40题`;
+    }
+
+    function loadQuestion() {
+        const qData = QUESTIONS[currentQuestionIndex];
+        document.getElementById('question-text').innerText = qData.text;
+        renderOptions(currentQuestionIndex);
+        updateProgress();
+        const prevBtn = document.getElementById('prev-btn');
+        prevBtn.disabled = (currentQuestionIndex === 0);
+    }
+
+    function computeMatch() {
+        // 重置userDims
+        userDims = [0,0,0,0,0,0];
+        for(let i=0; i<40; i++) {
+            const ansVal = answers[i];
+            if(ansVal === null) continue;
+            const effects = QUESTIONS[i].effect;
+            effects.forEach(e => {
+                userDims[e.dim] += (ansVal / 2) * e.val;  // 归一化系数范围
+            });
+        }
+        // 归一化限制范围0-10
+        let maxPos = [0,0,0,0,0,0]; let minNeg = [0,0,0,0,0,0];
+        for(let i=0;i<6;i++) { if(userDims[i] > maxPos[i]) maxPos[i]=userDims[i]; if(userDims[i] < minNeg[i]) minNeg[i]=userDims[i]; }
+        for(let i=0;i<6;i++) { userDims[i] = ((userDims[i] - (-12)) / (12 - (-12))) * 10; userDims[i] = Math.min(10, Math.max(0, userDims[i])); }
+        
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        for(let i=0; i<MUSICIANS.length; i++) {
+            const mDims = MUSICIANS[i].dims;
+            let dist = 0;
+            for(let d=0; d<6; d++) dist += Math.pow(userDims[d] - mDims[d], 2);
+            dist = Math.sqrt(dist);
+            if(dist < bestDist) { bestDist = dist; bestIdx = i; }
+        }
+        return MUSICIANS[bestIdx];
+    }
+
+    function showResult() {
+        const matched = computeMatch();
+        const html = `
+            <div class="musician-card">
+                <img class="musician-photo" src="${matched.img}" alt="${matched.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/110?text=🎷+${encodeURIComponent(matched.name)}';">
+                <div class="musician-info">
+                    <div class="musician-name">${matched.name}</div>
+                    <div class="origin">${matched.origin}</div>
+                    <div class="desc">🔥 你的即兴灵魂与${matched.name}同频共振 — 自由的爆破力、噪音美学与灵性张力完美匹配。你就是先锋浪潮中的桀骜之声！</div>
+                </div>
+            </div>
+        `;
+        document.getElementById('musician-match').innerHTML = html;
+        document.getElementById('test-screen').classList.add('hidden');
+        document.getElementById('result-screen').classList.remove('hidden');
+        document.getElementById('quiz-game-panel').classList.add('hidden');
+    }
+
+    // 小游戏逻辑
+    let quizCurrent = 0;
+    let quizScore = 0;
+    let quizAnswers = new Array(10).fill(null);
+    function renderQuiz() {
+        const quizDiv = document.getElementById('quiz-question-area');
+        if(quizCurrent >= 10) {
+            quizDiv.innerHTML = `<div style="text-align:center">🎉 游戏完成！ 你的得分: ${quizScore} / 10 🎉<br>自由即兴信徒，你已洞悉先锋趣事。</div>`;
+            document.getElementById('quiz-score').innerText = `最终得分: ${quizScore}/10`;
+            document.getElementById('reset-quiz').classList.remove('hidden');
+            return;
+        }
+        const item = QUIZ[quizCurrent];
+        let optsHtml = `<div class="quiz-question">${quizCurrent+1}. ${item.q}</div><div class="quiz-options">`;
+        item.options.forEach((opt, idx) => {
+            optsHtml += `<button class="quiz-btn" data-opt="${idx}">${opt}</button> `;
+        });
+        optsHtml += `</div><div class="feedback" id="quiz-feedback"></div>`;
+        quizDiv.innerHTML = optsHtml;
+        document.querySelectorAll('.quiz-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const selectedIdx = parseInt(btn.dataset.opt);
+                const isCorrect = (selectedIdx === item.correct);
+                if(isCorrect) quizScore++;
+                const fbDiv = document.getElementById('quiz-feedback');
+                fbDiv.innerHTML = isCorrect ? "✅ 正确！ 趣事+1" : `❌ 错误！ 正确答案: ${item.options[item.correct]}`;
+                quizAnswers[quizCurrent] = selectedIdx;
+                quizCurrent++;
+                renderQuiz();
+                document.getElementById('quiz-score').innerText = `当前得分: ${quizScore}/10`;
+            });
+        });
+    }
+
+    function resetQuizGame() {
+        quizCurrent = 0;
+        quizScore = 0;
+        quizAnswers.fill(null);
+        renderQuiz();
+        document.getElementById('quiz-score').innerText = `当前得分: 0/10`;
+        document.getElementById('reset-quiz').classList.add('hidden');
+    }
+
+    // 事件绑定
+    document.getElementById('start-test').addEventListener('click', () => {
+        document.getElementById('welcome-screen').classList.add('hidden');
+        document.getElementById('test-screen').classList.remove('hidden');
+        currentQuestionIndex = 0;
+        answers.fill(null);
+        loadQuestion();
+    });
+    document.getElementById('next-btn').addEventListener('click', () => {
+        if(answers[currentQuestionIndex] === null) {
+            alert("请选择一个选项，诚实面对先锋灵魂！");
+            return;
+        }
+        if(currentQuestionIndex === 39) {
+            // 提交完成
+            showResult();
+        } else {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+    });
+    document.getElementById('prev-btn').addEventListener('click', () => {
+        if(currentQuestionIndex > 0) {
+            currentQuestionIndex--;
+            loadQuestion();
+        }
+    });
+    document.getElementById('restart-test').addEventListener('click', () => {
+        document.getElementById('result-screen').classList.add('hidden');
+        document.getElementById('welcome-screen').classList.remove('hidden');
+        document.getElementById('quiz-game-panel').classList.add('hidden');
+    });
+    document.getElementById('play-quiz-btn').addEventListener('click', () => {
+        const panel = document.getElementById('quiz-game-panel');
+        panel.classList.toggle('hidden');
+        if(!panel.classList.contains('hidden')) {
+            resetQuizGame();
+        }
+    });
+    document.getElementById('reset-quiz')?.addEventListener('click', resetQuizGame);
+    // 防止reset-quiz初始不存在
+    window.onload = () => {
+        const resetBtn = document.getElementById('reset-quiz');
+        if(resetBtn) resetBtn.addEventListener('click', resetQuizGame);
+    };
+</script>
+</body>
+</html>
